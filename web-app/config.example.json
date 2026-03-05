@@ -1,0 +1,16 @@
+{
+  "llm": {
+    "provider": "claude",
+    "api_key": "YOUR_API_KEY_HERE",
+    "base_url": ""
+  },
+  "analysis": {
+    "default_depth": "standard",
+    "include_charts": true,
+    "max_retries": 3
+  },
+  "output": {
+    "format": ["md", "html"],
+    "output_dir": "outputs"
+  }
+}

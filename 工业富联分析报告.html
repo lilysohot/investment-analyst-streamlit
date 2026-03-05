@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工业富联（601138）深度分析报告</title>
+    <style>
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 40px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 28px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 22px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h3 {
+            color: #7f8c8d;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        ul {
+            margin-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .highlight {
+            background-color: #fff3cd;
+            padding: 10px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+        }
+        .footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        .disclaimer {
+            margin-top: 30px;
+            font-style: italic;
+            color: #95a5a6;
+        }
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 30px 0;
+        }
+        .chart-row {
+            display: flex;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .chart-col {
+            flex: 1;
+        }
+        @media (max-width: 768px) {
+            .chart-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>工业富联（601138）深度分析报告</h1>
+
+        <h2>一、审计专家视角：财务质量与风险分析</h2>
+
+        <h3>1. 盈利能力分析</h3>
+        <table>
+            <tr>
+                <th>指标</th>
+                <th>2025年前三季度</th>
+                <th>2024年前三季度</th>
+                <th>同比变化</th>
+                <th>分析</th>
+            </tr>
+            <tr>
+                <td>营业总收入</td>
+                <td>6039.31亿元</td>
+                <td>4363.73亿元</td>
+                <td>+38.40%</td>
+                <td>高速增长，AI服务器需求驱动</td>
+            </tr>
+            <tr>
+                <td>归属于上市公司股东的净利润</td>
+                <td>224.87亿元</td>
+                <td>151.41亿元</td>
+                <td>+48.52%</td>
+                <td>增速快于营收，盈利能力提升</td>
+            </tr>
+            <tr>
+                <td>净利润率</td>
+                <td>3.72%</td>
+                <td>3.47%</td>
+                <td>+0.25个百分点</td>
+                <td>盈利能力稳步提升</td>
+            </tr>
+            <tr>
+                <td>第三季度单季净利润</td>
+                <td>103.73亿元</td>
+                <td>64.02亿元</td>
+                <td>+62.04%</td>
+                <td>季度业绩爆发，显示强劲增长</td>
+            </tr>
+            <tr>
+                <td>第三季度单季净利润率</td>
+                <td>4.27%</td>
+                <td>2.84%</td>
+                <td>+1.43个百分点</td>
+                <td>单季度盈利能力显著提升</td>
+            </tr>
+            <tr>
+                <td>加权平均净资产收益率</td>
+                <td>14.38%</td>
+                <td>10.04%</td>
+                <td>+4.34个百分点</td>
+                <td>高于制造业平均水平，股东回报提升</td>
+            </tr>
+        </table>
+
+        <div class="chart-container">
+            <canvas id="profitGrowthChart"></canvas>
+        </div>
+
+        <h3>2. 运营效率分析</h3>
+        <table>
+            <tr>
+                <th>指标</th>
+                <th>2025年前三季度</th>
+                <th>计算过程</th>
+                <th>分析</th>
+            </tr>
+            <tr>
+                <td>总资产周转率</td>
+                <td>1.58次/年</td>
+                <td>6039.31 / [(4473.38 + 3175.24) / 2]</td>
+                <td>高于制造业平均水平，运营效率良好</td>
+            </tr>
+            <tr>
+                <td>存货周转率</td>
+                <td>45.06次/年</td>
+                <td>5630.86 / [(164.66 + 85.27) / 2]</td>
+                <td>极高，显示存货管理效率优异</td>
+            </tr>
+            <tr>
+                <td>应收账款周转率</td>
+                <td>66.99次/年</td>
+                <td>6039.31 / [(85.78 + 94.51) / 2]</td>
+                <td>极高，显示应收账款管理高效</td>
+            </tr>
+            <tr>
+                <td>季度环比增长</td>
+                <td>约30%</td>
+                <td>(103.73 - 121.14/2) / (121.14/2)</td>
+                <td>强劲增长，显示业务持续扩张</td>
+            </tr>
+        </table>
+
+        <div class="chart-container">
+            <canvas id="operationEfficiencyChart"></canvas>
+        </div>
+
+        <h3>3. 偿债能力分析</h3>
+        <table>
+            <tr>
+                <th>指标</th>
+                <th>2025年9月30日</th>
+                <th>2024年12月31日</th>
+                <th>同比变化</th>
+                <th>分析</th>
+            </tr>
+            <tr>
+                <td>资产负债率</td>
+                <td>63.81%</td>
+                <td>51.77%</td>
+                <td>+12.04个百分点</td>
+                <td>虽上升但可控，业务扩张导致</td>
+            </tr>
+            <tr>
+                <td>流动比率</td>
+                <td>1.44</td>
+                <td>1.72</td>
+                <td>-0.28</td>
+                <td>仍在合理范围，短期偿债能力良好</td>
+            </tr>
+            <tr>
+                <td>速动比率</td>
+                <td>0.85</td>
+                <td>1.05</td>
+                <td>-0.20</td>
+                <td>略低于1，需关注短期流动性</td>
+            </tr>
+            <tr>
+                <td>总资产</td>
+                <td>4473.38亿元</td>
+                <td>3175.24亿元</td>
+                <td>+48.13%</td>
+                <td>资产规模快速扩张</td>
+            </tr>
+            <tr>
+                <td>归属于上市公司股东的所有者权益</td>
+                <td>1615.28亿元</td>
+                <td>1526.91亿元</td>
+                <td>+5.79%</td>
+                <td>权益增长慢于资产增长</td>
+            </tr>
+        </table>
+
+        <div class="chart-container">
+            <canvas id="solvencyChart"></canvas>
+        </div>
+
+        <h3>4. 现金流量分析</h3>
+        <table>
+            <tr>
+                <th>指标</th>
+                <th>2025年前三季度</th>
+                <th>2024年前三季度</th>
+                <th>同比变化</th>
+                <th>分析</th>
+            </tr>
+            <tr>
+                <td>经营活动现金流量净额</td>
+                <td>-41.41亿元</td>
+                <td>41.52亿元</td>
+                <td>-199.73%</td>
+                <td>AI服务器需求强劲，备货增加导致</td>
+            </tr>
+            <tr>
+                <td>投资活动现金流量净额</td>
+                <td>-72.83亿元</td>
+                <td>-61.94亿元</td>
+                <td>-17.58%</td>
+                <td>扩大产能，购建固定资产增加</td>
+            </tr>
+            <tr>
+                <td>筹资活动现金流量净额</td>
+                <td>330.57亿元</td>
+                <td>-247.39亿元</td>
+                <td>+233.60%</td>
+                <td>借款增加，应对业务扩张</td>
+            </tr>
+            <tr>
+                <td>现金及现金等价物净增加额</td>
+                <td>213.06亿元</td>
+                <td>-270.42亿元</td>
+                <td>+178.79%</td>
+                <td>整体现金状况改善</td>
+            </tr>
+        </table>
+
+        <div class="chart-container">
+            <canvas id="cashFlowChart"></canvas>
+        </div>
+
+        <h3>5. 业务板块分析</h3>
+        <table>
+            <tr>
+                <th>业务板块</th>
+                <th>增长情况</th>
+                <th>分析</th>
+            </tr>
+            <tr>
+                <td>云计算业务</td>
+                <td>前三季度增长超过65%</td>
+                <td>AI服务器需求爆发的核心受益者</td>
+            </tr>
+            <tr>
+                <td>云服务商业务</td>
+                <td>增长超过150%</td>
+                <td>主要增长驱动力</td>
+            </tr>
+            <tr>
+                <td>GPU AI服务器</td>
+                <td>增长超过300%</td>
+                <td>增长最快的细分领域</td>
+            </tr>
+            <tr>
+                <td>通信及移动网络设备业务</td>
+                <td>交换机业务增长100%</td>
+                <td>AI需求带动的相关业务增长</td>
+            </tr>
+        </table>
+
+        <div class="chart-container">
+            <canvas id="businessSegmentChart"></canvas>
+        </div>
+
+        <h2>二、芒格视角：商业模式与竞争力分析</h2>
+
+        <h3>1. 核心商业模式</h3>
+        <ul>
+            <li><strong>AI算力时代的"卖铲人"</strong>：全球AI服务器核心供应商，受益于AI算力需求爆发</li>
+            <li><strong>规模效应</strong>：全球最大的电子制造服务商之一，具备显著的规模经济优势</li>
+            <li><strong>客户壁垒</strong>：服务全球前几大云厂商和AI公司，客户粘性高</li>
+            <li><strong>技术积累</strong>：从制造向设计、研发转型，掌握AI服务器核心技术</li>
+        </ul>
+
+        <h3>2. 竞争力分析</h3>
+        <ul>
+            <li><strong>成本优势</strong>：净利润率3.72%，高于制造业平均水平，显示成本控制能力强</li>
+            <li><strong>运营效率</strong>：存货周转率45.06次/年，应收账款周转率66.99次/年，显示运营效率极高</li>
+            <li><strong>客户质量</strong>：云服务商业务增长超过150%，服务全球顶级科技公司</li>
+            <li><strong>增长潜力</strong>：GPU AI服务器增长超过300%，第三季度同比增长逾5倍，显示增长潜力巨大</li>
+        </ul>
+
+        <h3>3. 风险因素</h3>
+        <ul>
+            <li><strong>客户集中度</strong>：前五大客户占比超50%，客户依赖度高</li>
+            <li><strong>AI泡沫风险</strong>：若AI投资降温，将影响服务器需求</li>
+            <li><strong>估值压力</strong>：当前PE约30倍，已反映部分增长预期</li>
+            <li><strong>资产负债率上升</strong>：资产负债率同比上升12.04个百分点，需关注债务风险</li>
+        </ul>
+
+        <h3>4. 管理团队评估</h3>
+        <ul>
+            <li><strong>富士康体系出身</strong>：效率导向，激励机制明确</li>
+            <li><strong>战略清晰</strong>：从传统制造向"智能制造+工业互联网"转型</li>
+            <li><strong>执行力强</strong>：快速响应AI服务器需求爆发，迅速扩大产能</li>
+            <li><strong>资本配置能力</strong>：合理安排资本开支，应对业务扩张需求</li>
+        </ul>
+
+        <h2>三、产业专家视角：行业地位与趋势分析</h2>
+
+        <h3>1. 行业地位</h3>
+        <ul>
+            <li><strong>全球AI服务器制造龙头</strong>：市场份额持续提升，处于行业第一梯队</li>
+            <li><strong>技术领导者</strong>：掌握AI服务器核心设计和制造技术</li>
+            <li><strong>供应链整合者</strong>：与芯片厂商深度合作，保障GPU等核心组件供应</li>
+            <li><strong>标准制定者</strong>：参与AI服务器行业标准制定，引领行业发展</li>
+        </ul>
+
+        <h3>2. 行业趋势</h3>
+        <ul>
+            <li><strong>AI算力需求爆发</strong>：全球AI服务器出货量同比增长超100%</li>
+            <li><strong>产品结构升级</strong>：从通用服务器向AI服务器转型，高附加值产品占比提升</li>
+            <li><strong>技术创新加速</strong>：AI服务器向更高算力、更高密度、更高能效方向发展</li>
+            <li><strong>全球化竞争</strong>：全球主要电子制造商加大AI服务器布局</li>
+        </ul>
+
+        <h3>3. 供需格局</h3>
+        <ul>
+            <li><strong>需求端</strong>：全球AI算力缺口巨大，云厂商持续加大资本开支</li>
+            <li><strong>供给端</strong>：工业富联作为核心供应商，产能扩张有序</li>
+            <li><strong>竞争格局</strong>：行业集中度高，工业富联具有较强的定价能力</li>
+            <li><strong>技术壁垒</strong>：AI服务器制造技术壁垒高，新进入者难以快速追赶</li>
+        </ul>
+
+        <h3>4. 发展机遇</h3>
+        <ul>
+            <li><strong>AI基础设施建设</strong>：全球AI基础设施建设持续，需求长期增长</li>
+            <li><strong>边缘计算兴起</strong>：5G和物联网发展带动边缘服务器需求</li>
+            <li><strong>工业互联网发展</strong>：制造业数字化转型带动工业互联网需求</li>
+            <li><strong>全球化布局</strong>：在全球主要市场建立生产基地，贴近客户需求</li>
+        </ul>
+
+        <h2>四、综合分析与投资建议</h2>
+
+        <h3>1. 财务质量综合评估</h3>
+        <ul>
+            <li><strong>盈利能力</strong>：净利润增速48.52%，快于营收增速38.40%，显示盈利能力提升</li>
+            <li><strong>运营效率</strong>：总资产周转率1.58次/年，存货周转率45.06次/年，运营效率优异</li>
+            <li><strong>财务结构</strong>：资产负债率63.81%，虽上升但可控，财务结构整体稳健</li>
+            <li><strong>增长质量</strong>：云服务商业务增长150%+，GPU AI服务器增长300%+，增长质量高</li>
+            <li><strong>现金状况</strong>：现金及现金等价物净增加213.06亿元，整体现金状况改善</li>
+        </ul>
+
+        <h3>2. 投资优势</h3>
+        <ul>
+            <li><strong>AI算力红利</strong>：全球AI服务器需求爆发的直接受益者</li>
+            <li><strong>制造龙头优势</strong>：精密制造能力和规模效应形成的竞争壁垒</li>
+            <li><strong>客户结构优质</strong>：覆盖全球顶级科技公司，订单确定性高</li>
+            <li><strong>业务结构优化</strong>：高附加值的AI服务器占比提升，产品结构持续优化</li>
+            <li><strong>财务稳健</strong>：盈利能力提升，运营效率改善，财务结构健康</li>
+        </ul>
+
+        <h3>3. 投资风险</h3>
+        <ul>
+            <li><strong>AI行业投资降温风险</strong>：若AI投资增速放缓，将影响服务器需求</li>
+            <li><strong>供应链不确定性</strong>：GPU等核心组件供应可能受到限制</li>
+            <li><strong>汇率波动影响</strong>：美元负债敞口，人民币升值可能影响利润</li>
+            <li><strong>估值回调风险</strong>：当前估值已反映部分增长预期，短期可能面临波动</li>
+            <li><strong>竞争加剧风险</strong>：其他代工厂商加大AI服务器布局，竞争可能加剧</li>
+        </ul>
+
+        <h3>4. 关键财务指标总结</h3>
+        <table>
+            <tr>
+                <th>指标</th>
+                <th>数值</th>
+                <th>同比变化</th>
+                <th>重要性</th>
+            </tr>
+            <tr>
+                <td>营业总收入</td>
+                <td>6039.31亿元</td>
+                <td>+38.40%</td>
+                <td>核心增长指标</td>
+            </tr>
+            <tr>
+                <td>净利润</td>
+                <td>224.87亿元</td>
+                <td>+48.52%</td>
+                <td>核心盈利指标</td>
+            </tr>
+            <tr>
+                <td>净利润率</td>
+                <td>3.72%</td>
+                <td>+0.25个百分点</td>
+                <td>盈利能力指标</td>
+            </tr>
+            <tr>
+                <td>ROE</td>
+                <td>14.38%</td>
+                <td>+4.34个百分点</td>
+                <td>股东回报指标</td>
+            </tr>
+            <tr>
+                <td>GPU AI服务器增长</td>
+                <td>超过300%</td>
+                <td>-</td>
+                <td>增长潜力指标</td>
+            </tr>
+            <tr>
+                <td>现金及现金等价物净增加</td>
+                <td>213.06亿元</td>
+                <td>+178.79%</td>
+                <td>现金状况指标</td>
+            </tr>
+        </table>
+
+        <h2>五、结论</h2>
+        <p>工业富联作为AI算力时代的核心受益者，2025年三季度财报表现极其优异，主要体现在：</p>
+        <ol>
+            <li><strong>业绩高速增长</strong>：营业总收入增长38.40%，净利润增长48.52%，第三季度净利润增长62.04%</li>
+            <li><strong>AI业务爆发</strong>：云服务商业务增长150%+，GPU AI服务器增长300%+，第三季度同比增长逾5倍</li>
+            <li><strong>运营效率优异</strong>：存货周转率45.06次/年，应收账款周转率66.99次/年，显示管理水平高</li>
+            <li><strong>财务状况改善</strong>：现金及现金等价物净增加213.06亿元，整体现金状况健康</li>
+            <li><strong>业务结构优化</strong>：高附加值的AI服务器占比提升，产品结构持续优化</li>
+        </ol>
+        <p>从长期看，工业富联正从传统制造向"智能制造+工业互联网"转型，布局AI服务器和相关技术，有望实现可持续发展。当前估值考虑50%+增长率后处于合理区间，建议投资者在回调时分批建仓，长期持有分享AI算力增长红利。</p>
+        <div class="highlight">
+            <p><strong>投资建议</strong>：买入（Buy），目标价60-70元，持有周期3-5年。</p>
+            <p><strong>配置策略</strong>：</p>
+            <ul>
+                <li>配置比例：科技板块中10-15%权重</li>
+                <li>入场时机：回调时分批建仓</li>
+                <li>持有周期：3-5年，伴随AI算力增长周期</li>
+            </ul>
+            <p><strong>风险控制</strong>：</p>
+            <ul>
+                <li>密切关注AI行业资本开支变化</li>
+                <li>监控季度业绩环比增长情况</li>
+                <li>关注供应链稳定性和汇率波动</li>
+                <li>设置止损位，控制单一股票风险</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p>报告日期：2026年2月10日</p>
+            <p>分析师：AI财务分析师</p>
+            <p>联系方式：-</p>
+            <p class="disclaimer">免责声明：本报告仅供参考，不构成任何投资建议。投资有风险，入市需谨慎。</p>
+        </div>
+
+        <script>
+            // 盈利能力增长图表
+            const profitGrowthCtx = document.getElementById('profitGrowthChart').getContext('2d');
+            const profitGrowthChart = new Chart(profitGrowthCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['营业总收入', '净利润', '净利润率', 'ROE'],
+                    datasets: [
+                        {
+                            label: '2024年前三季度',
+                            data: [4363.73, 151.41, 3.47, 10.04],
+                            backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                            borderColor: 'rgba(54, 162, 235, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: '2025年前三季度',
+                            data: [6039.31, 224.87, 3.72, 14.38],
+                            backgroundColor: 'rgba(75, 192, 192, 0.6)',
+                            borderColor: 'rgba(75, 192, 192, 1)',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: '盈利能力增长对比',
+                            font: {
+                                size: 16
+                            }
+                        },
+                        legend: {
+                            position: 'bottom'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: '数值'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 运营效率分析图表
+            const operationEfficiencyCtx = document.getElementById('operationEfficiencyChart').getContext('2d');
+            const operationEfficiencyChart = new Chart(operationEfficiencyCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['总资产周转率', '存货周转率', '应收账款周转率'],
+                    datasets: [
+                        {
+                            label: '2025年前三季度',
+                            data: [1.58, 45.06, 66.99],
+                            backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                            borderColor: 'rgba(255, 99, 132, 1)',
+                            pointBackgroundColor: 'rgba(255, 99, 132, 1)',
+                            pointBorderColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: 'rgba(255, 99, 132, 1)'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: '运营效率分析',
+                            font: {
+                                size: 16
+                            }
+                        }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: {
+                                display: true
+                            },
+                            suggestedMin: 0
+                        }
+                    }
+                }
+            });
+
+            // 偿债能力分析图表
+            const solvencyCtx = document.getElementById('solvencyChart').getContext('2d');
+            const solvencyChart = new Chart(solvencyCtx, {
+                type: 'line',
+                data: {
+                    labels: ['资产负债率', '流动比率', '速动比率'],
+                    datasets: [
+                        {
+                            label: '2024年12月31日',
+                            data: [51.77, 1.72, 1.05],
+                            borderColor: 'rgba(54, 162, 235, 1)',
+                            backgroundColor: 'rgba(54, 162, 235, 0.1)',
+                            tension: 0.1
+                        },
+                        {
+                            label: '2025年9月30日',
+                            data: [63.81, 1.44, 0.85],
+                            borderColor: 'rgba(255, 99, 132, 1)',
+                            backgroundColor: 'rgba(255, 99, 132, 0.1)',
+                            tension: 0.1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: '偿债能力对比',
+                            font: {
+                                size: 16
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // 现金流量分析图表
+            const cashFlowCtx = document.getElementById('cashFlowChart').getContext('2d');
+            const cashFlowChart = new Chart(cashFlowCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['经营活动', '投资活动', '筹资活动', '现金及现金等价物净增加额'],
+                    datasets: [
+                        {
+                            label: '2024年前三季度',
+                            data: [41.52, -61.94, -247.39, -270.42],
+                            backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                            borderColor: 'rgba(54, 162, 235, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: '2025年前三季度',
+                            data: [-41.50, -72.83, 330.57, 213.06],
+                            backgroundColor: 'rgba(75, 192, 192, 0.6)',
+                            borderColor: 'rgba(75, 192, 192, 1)',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: '现金流量对比',
+                            font: {
+                                size: 16
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: '金额（亿元）'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 业务板块增长图表
+            const businessSegmentCtx = document.getElementById('businessSegmentChart').getContext('2d');
+            const businessSegmentChart = new Chart(businessSegmentCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['云计算业务', '云服务商业务', 'GPU AI服务器', '通信及移动网络设备业务'],
+                    datasets: [
+                        {
+                            label: '增长率（%）',
+                            data: [65, 150, 300, 100],
+                            backgroundColor: [
+                                'rgba(255, 99, 132, 0.8)',
+                                'rgba(54, 162, 235, 0.8)',
+                                'rgba(255, 206, 86, 0.8)',
+                                'rgba(75, 192, 192, 0.8)'
+                            ],
+                            borderColor: [
+                                'rgba(255, 99, 132, 1)',
+                                'rgba(54, 162, 235, 1)',
+                                'rgba(255, 206, 86, 1)',
+                                'rgba(75, 192, 192, 1)'
+                            ],
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: '业务板块增长情况',
+                            font: {
+                                size: 16
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: '增长率（%）'
+                            }
+                        }
+                    }
+                }
+            });
+        </script>
+    </div>
+</body>
+</html>

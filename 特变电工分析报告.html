@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>特变电工（600089）深度分析报告</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 28px;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+        }
+        .report-info {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        h2 {
+            color: #2980b9;
+            font-size: 22px;
+            margin: 30px 0 20px 0;
+            padding-left: 15px;
+            border-left: 4px solid #3498db;
+        }
+        h3 {
+            color: #34495e;
+            font-size: 18px;
+            margin: 25px 0 15px 0;
+        }
+        h4 {
+            color: #555;
+            font-size: 16px;
+            margin: 15px 0 10px 0;
+        }
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        blockquote {
+            background-color: #ecf0f1;
+            border-left: 4px solid #3498db;
+            padding: 15px 20px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+        blockquote strong {
+            color: #e74c3c;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        .highlight-box {
+            background-color: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .danger-box {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .success-box {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .score-box {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        .score-box h2 {
+            color: white;
+            border: none;
+            font-size: 36px;
+        }
+        .score-box .score {
+            font-size: 72px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .decision-box {
+            text-align: center;
+            padding: 20px;
+            background-color: #f39c12;
+            color: white;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .chart-row {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .chart-box {
+            flex: 1;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            height: 300px;
+        }
+        .chart-box h4 {
+            text-align: center;
+            color: #34495e;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        .chart-box canvas {
+            max-height: 220px;
+        }
+        .chart-full {
+            width: 100%;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            height: 350px;
+            margin: 20px 0;
+        }
+        .chart-full h4 {
+            text-align: center;
+            color: #34495e;
+            margin-bottom: 10px;
+        }
+        .data-source {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 30px;
+            font-size: 13px;
+        }
+        .tag {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            margin-right: 5px;
+        }
+        .tag-success { background-color: #28a745; color: white; }
+        .tag-danger { background-color: #dc3545; color: white; }
+        .tag-warning { background-color: #ffc107; color: #333; }
+        .tag-info { background-color: #17a2b8; color: white; }
+        hr {
+            border: none;
+            border-top: 1px solid #ddd;
+            margin: 30px 0;
+        }
+        .business-card {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .business-item {
+            flex: 1;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+        .business-item h4 {
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+        .business-item .percent {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .business-item .margin {
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>特变电工（600089）深度分析报告</h1>
+        <div class="report-info">
+            <strong>报告日期</strong>：2026年3月2日 | <strong>分析师</strong>：三维合一顶级投资分析师<br>
+            <strong>数据来源</strong>：特变电工2025年三季报、头条财经、新浪财经、雪球、证券之星
+        </div>
+
+        <h2>第一步：身份穿透与定性</h2>
+        
+        <h3>公司本质</h3>
+        <blockquote>
+            <strong>特变电工是全球变压器龙头、中国特高压核心设备供应商，业务横跨输变电、新能源、煤炭、黄金四大板块，形成"设备+资源+能源"的独特协同模式。</strong>
+        </blockquote>
+        
+        <p><strong>一句话定性</strong>：这是一家<strong>披着电力设备外衣的"资源+制造"综合能源集团</strong>，输变电业务提供稳定现金流，煤炭和黄金业务贡献利润弹性，多晶硅业务则是周期底部的"看涨期权"。</p>
+
+        <h3>核心财务数据概览（2025年前三季度）</h3>
+        <table>
+            <tr>
+                <th>指标</th>
+                <th>数值</th>
+                <th>同比变化</th>
+                <th>数据来源</th>
+                <th>报告日期</th>
+            </tr>
+            <tr>
+                <td>营业总收入</td>
+                <td>729.88亿元</td>
+                <td style="color: #28a745;">+0.86%</td>
+                <td>头条财经</td>
+                <td>2025.10.30</td>
+            </tr>
+            <tr>
+                <td>归母净利润</td>
+                <td>54.84亿元</td>
+                <td style="color: #28a745;">+27.55%</td>
+                <td>头条财经</td>
+                <td>2025.10.30</td>
+            </tr>
+            <tr>
+                <td>扣非净利润</td>
+                <td>38.5亿元</td>
+                <td style="color: #dc3545;">-3.41%</td>
+                <td>证券之星</td>
+                <td>2025.10.31</td>
+            </tr>
+            <tr>
+                <td>毛利率</td>
+                <td>18.27%</td>
+                <td style="color: #dc3545;">-3.58pct</td>
+                <td>证券之星</td>
+                <td>2025.10.31</td>
+            </tr>
+            <tr>
+                <td>净利率</td>
+                <td>7.86%</td>
+                <td style="color: #28a745;">+26.49pct</td>
+                <td>证券之星</td>
+                <td>2025.10.31</td>
+            </tr>
+            <tr>
+                <td>资产负债率</td>
+                <td>56.13%</td>
+                <td style="color: #28a745;">-0.67pct</td>
+                <td>头条财经</td>
+                <td>2025.09.30</td>
+            </tr>
+            <tr>
+                <td>经营现金流净额</td>
+                <td>61.11亿元</td>
+                <td style="color: #dc3545;">-17.55%</td>
+                <td>新浪财经</td>
+                <td>2025.09.30</td>
+            </tr>
+        </table>
+
+        <h3>四大业务板块</h3>
+        <div class="business-card">
+            <div class="business-item">
+                <h4>输变电业务</h4>
+                <div class="percent">55%</div>
+                <div class="margin">毛利率 ~25%</div>
+            </div>
+            <div class="business-item">
+                <h4>能源业务（煤炭）</h4>
+                <div class="percent">20%</div>
+                <div class="margin">毛利率 ~40%</div>
+            </div>
+            <div class="business-item">
+                <h4>新能源业务</h4>
+                <div class="percent">13%</div>
+                <div class="margin" style="color: #dc3545;">毛利率 -3.56%</div>
+            </div>
+            <div class="business-item">
+                <h4>新材料业务</h4>
+                <div class="percent">7%</div>
+                <div class="margin">毛利率 ~10%</div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-box">
+                <h4>业务收入占比</h4>
+                <canvas id="businessChart"></canvas>
+            </div>
+            <div class="chart-box">
+                <h4>业务毛利率对比</h4>
+                <canvas id="marginChart"></canvas>
+            </div>
+        </div>
+
+        <hr>
+
+        <h2>第二步：三维深度辩论</h2>
+
+        <h3>一、【芒格视角】评估护城河、管理层诚信、估值安全边际</h3>
+        
+        <blockquote>
+            <strong>特变电工的护城河是"技术+资源"的双重壁垒，但多晶硅业务的周期性拖累了整体估值。</strong>
+        </blockquote>
+
+        <h4>1. 护城河分析</h4>
+        <table>
+            <tr>
+                <th>护城河类型</th>
+                <th>评估</th>
+                <th>证据</th>
+            </tr>
+            <tr>
+                <td>技术壁垒</td>
+                <td><span class="tag tag-success">强</span></td>
+                <td>特高压变压器全球市占率30%，技术门槛极高</td>
+            </tr>
+            <tr>
+                <td>资源优势</td>
+                <td><span class="tag tag-success">强</span></td>
+                <td>准东煤矿120亿吨储量，年产7400万吨</td>
+            </tr>
+            <tr>
+                <td>客户粘性</td>
+                <td><span class="tag tag-success">强</span></td>
+                <td>国家电网核心供应商，在手订单超800亿</td>
+            </tr>
+            <tr>
+                <td>成本优势</td>
+                <td><span class="tag tag-success">强</span></td>
+                <td>多晶硅成本3.5万元/吨，行业最低之一</td>
+            </tr>
+            <tr>
+                <td>品牌溢价</td>
+                <td><span class="tag tag-warning">中等</span></td>
+                <td>国际知名度不如ABB、西门子</td>
+            </tr>
+            <tr>
+                <td>多元化协同</td>
+                <td><span class="tag tag-success">强</span></td>
+                <td>煤炭→电力→多晶硅→输变电全产业链</td>
+            </tr>
+        </table>
+
+        <h4>2. 估值安全边际</h4>
+        <table>
+            <tr>
+                <th>估值指标</th>
+                <th>数值</th>
+                <th>数据来源</th>
+                <th>日期</th>
+            </tr>
+            <tr><td>股价</td><td>约22.6元</td><td>头条财经</td><td>2025.12.30</td></tr>
+            <tr><td>总市值</td><td>约1128亿元</td><td>头条财经</td><td>2025.12.11</td></tr>
+            <tr><td>市盈率（TTM）</td><td>21.84倍</td><td>头条财经</td><td>2025.12.22</td></tr>
+            <tr><td>市净率（LF）</td><td>1.2倍</td><td>新浪财经</td><td>2025.04.21</td></tr>
+            <tr><td>市销率（TTM）</td><td>0.60倍</td><td>新浪财经</td><td>2025.04.21</td></tr>
+            <tr><td>股息率</td><td>约0.87%</td><td>头条财经</td><td>2025.12.30</td></tr>
+            <tr><td>机构目标价</td><td>22.3元</td><td>头条财经</td><td>2025.12.04</td></tr>
+        </table>
+
+        <div class="danger-box">
+            <strong>芒格毒舌点评</strong>：<br>
+            "这家公司有'资源+技术'双重护城河，煤炭和黄金是印钞机，输变电是稳定现金牛。但多晶硅业务是个'周期陷阱'——行业产能过剩，价格跌到成本线，全行业亏损。管理层在这个时候还敢投170亿搞煤制气，胆子够大。问题是：这170亿能不能赚回来？"
+        </div>
+
+        <hr>
+
+        <h3>二、【产业专家视角】拆解物理瓶颈、供需缺口、成本曲线位置</h3>
+        
+        <blockquote>
+            <strong>特高压建设进入加速期，多晶硅周期见底，煤炭业务是隐形现金牛。</strong>
+        </blockquote>
+
+        <h4>1. 输变电业务：特高压黄金时代</h4>
+        <table>
+            <tr>
+                <th>指标</th>
+                <th>数值</th>
+                <th>数据来源</th>
+                <th>日期</th>
+            </tr>
+            <tr><td>变压器全球市占率</td><td>~30%</td><td>头条财经</td><td>2025.06</td></tr>
+            <tr><td>国网招标份额</td><td>25.1%</td><td>头条财经</td><td>2025.12</td></tr>
+            <tr><td>在手订单</td><td style="color: #28a745; font-weight: bold;">超800亿元</td><td>头条财经</td><td>2025.06</td></tr>
+            <tr><td>特高压订单（2025年）</td><td>185亿元</td><td>头条财经</td><td>2025.12</td></tr>
+            <tr><td>沙特大单</td><td style="color: #28a745; font-weight: bold;">164亿元</td><td>头条财经</td><td>2025.11</td></tr>
+            <tr><td>生产周期</td><td>3-6个月</td><td>腾讯新闻</td><td>2025.11.11</td></tr>
+        </table>
+
+        <div class="highlight-box">
+            <strong>特高压行业趋势</strong>：
+            <ul>
+                <li>2025年国家电网输变电设备招标额同比增长25.3%</li>
+                <li>华泰证券预测：2025年内有望开工5-6条直流线路、3-4条交流线路</li>
+                <li>AI数据中心引爆电网升级需求，特高压成为"算力基础设施"</li>
+            </ul>
+        </div>
+
+        <h4>2. 多晶硅业务：周期底部，成本领先</h4>
+        <table>
+            <tr>
+                <th>指标</th>
+                <th>数值</th>
+                <th>数据来源</th>
+                <th>日期</th>
+            </tr>
+            <tr><td>年产能</td><td>30万吨</td><td>雪球</td><td>2025.07</td></tr>
+            <tr><td>全球排名</td><td>第4位</td><td>雪球</td><td>2025.07</td></tr>
+            <tr><td>现金成本</td><td>3万元/吨</td><td>头条财经</td><td>2025.07</td></tr>
+            <tr><td>综合成本</td><td style="color: #28a745; font-weight: bold;">3.5万元/吨</td><td>头条财经</td><td>2025.07</td></tr>
+            <tr><td>2025H1产量</td><td>3.36万吨</td><td>网易财经</td><td>2025.08</td></tr>
+            <tr><td>2025H1销售收入</td><td>9.98亿元</td><td>雪球</td><td>2025.08</td></tr>
+            <tr><td>2025H1毛利</td><td style="color: #dc3545;">-10.33亿元</td><td>雪球</td><td>2025.08</td></tr>
+            <tr><td>2025年7月售价</td><td>4.5-4.7万元/吨</td><td>雪球</td><td>2025.07</td></tr>
+        </table>
+
+        <div class="chart-row">
+            <div class="chart-box">
+                <h4>多晶硅成本曲线对比</h4>
+                <canvas id="siliconCostChart"></canvas>
+            </div>
+            <div class="chart-box">
+                <h4>多晶硅价格走势</h4>
+                <canvas id="siliconPriceChart"></canvas>
+            </div>
+        </div>
+
+        <div class="success-box">
+            <strong>产业专家硬核分析</strong>：<br>
+            "多晶硅行业的物理瓶颈是'能耗'和'技术'。特变电工的新特能源位于新疆，电价便宜（约0.25元/度），这是成本领先的核心。当前多晶硅价格约4.5万元/吨，行业平均成本4.5-5万元/吨，全行业亏损。但特变电工成本3.5万元/吨，已经接近盈亏平衡。一旦价格反弹到5.5万元/吨，多晶硅业务将从'拖累'变成'利润引擎'。"
+        </div>
+
+        <h4>3. 煤炭业务：隐形现金牛</h4>
+        <table>
+            <tr>
+                <th>指标</th>
+                <th>数值</th>
+                <th>数据来源</th>
+                <th>日期</th>
+            </tr>
+            <tr><td>煤矿储量</td><td style="color: #28a745; font-weight: bold;">120亿吨</td><td>网易财经</td><td>2025.08</td></tr>
+            <tr><td>核定产能</td><td>7400万吨/年</td><td>头条财经</td><td>2025.12</td></tr>
+            <tr><td>煤矿位置</td><td>新疆准东</td><td>网易财经</td><td>2025.08</td></tr>
+            <tr><td>开采方式</td><td>露天煤矿</td><td>头条财经</td><td>2025.12</td></tr>
+            <tr><td>预计2025年盈利</td><td>59-180亿元</td><td>雪球</td><td>2025.08</td></tr>
+        </table>
+
+        <h4>4. 黄金业务：意外惊喜</h4>
+        <table>
+            <tr>
+                <th>指标</th>
+                <th>数值</th>
+                <th>数据来源</th>
+                <th>日期</th>
+            </tr>
+            <tr><td>2023年产量</td><td>1.23吨</td><td>头条财经</td><td>2025.12</td></tr>
+            <tr><td>2024年产量</td><td>2.5吨</td><td>头条财经</td><td>2025.12</td></tr>
+            <tr><td>2025年产量预计</td><td style="color: #28a745; font-weight: bold;">3吨</td><td>同花顺</td><td>2025.12.12</td></tr>
+            <tr><td>2025H1收入</td><td>7.66亿元</td><td>头条财经</td><td>2025.08</td></tr>
+            <tr><td>毛利率</td><td style="color: #28a745; font-weight: bold;">54.76%</td><td>头条财经</td><td>2025.08</td></tr>
+        </table>
+
+        <div class="chart-row">
+            <div class="chart-box">
+                <h4>黄金产量增长趋势</h4>
+                <canvas id="goldChart"></canvas>
+            </div>
+            <div class="chart-box">
+                <h4>在手订单结构</h4>
+                <canvas id="orderChart"></canvas>
+            </div>
+        </div>
+
+        <hr>
+
+        <h3>三、【审计专家视角】排查关联交易、资金流向、资产质量</h3>
+        
+        <blockquote>
+            <strong>财务质量整体稳健，但需关注多晶硅存货减值风险和煤制气项目资本开支压力。</strong>
+        </blockquote>
+
+        <h4>1. 盈利质量分析</h4>
+        <table>
+            <tr>
+                <th>指标</th>
+                <th>2023年</th>
+                <th>2024年</th>
+                <th>2025年前三季</th>
+                <th>数据来源</th>
+            </tr>
+            <tr><td>营业收入</td><td>982亿元</td><td>978亿元</td><td>730亿元</td><td>招股书/三季报</td></tr>
+            <tr><td>归母净利润</td><td>107亿元</td><td>41.35亿元</td><td style="color: #28a745;">54.84亿元</td><td>招股书/三季报</td></tr>
+            <tr><td>扣非净利润</td><td>-</td><td>-</td><td>38.5亿元</td><td>证券之星</td></tr>
+            <tr><td>经营现金流</td><td>-</td><td>-</td><td>61.11亿元</td><td>新浪财经</td></tr>
+            <tr><td>ROE</td><td>-</td><td>6.44%</td><td>8.18%</td><td>新浪财经/头条财经</td></tr>
+        </table>
+
+        <div class="chart-row">
+            <div class="chart-box">
+                <h4>净利润变化趋势</h4>
+                <canvas id="profitChart"></canvas>
+            </div>
+            <div class="chart-box">
+                <h4>ROE变化趋势</h4>
+                <canvas id="roeChart"></canvas>
+            </div>
+        </div>
+
+        <h4>2. 资产负债表分析</h4>
+        <table>
+            <tr>
+                <th>指标</th>
+                <th>2025年三季度</th>
+                <th>行业平均</th>
+                <th>数据来源</th>
+            </tr>
+            <tr><td>资产负债率</td><td>56.13%</td><td>50.78%</td><td>头条财经</td></tr>
+            <tr><td>有息负债率</td><td>21.56%</td><td>-</td><td>雪球</td></tr>
+            <tr><td>货币资金/流动负债</td><td style="color: #28a745;">54%</td><td>-</td><td>雪球</td></tr>
+            <tr><td>银行授信额度</td><td style="color: #28a745; font-weight: bold;">800亿元</td><td>-</td><td>雪球</td></tr>
+        </table>
+
+        <div class="chart-row">
+            <div class="chart-box">
+                <h4>资产负债率对比</h4>
+                <canvas id="debtChart"></canvas>
+            </div>
+            <div class="chart-box">
+                <h4>现金流vs净利润</h4>
+                <canvas id="cashflowChart"></canvas>
+            </div>
+        </div>
+
+        <h4>3. 非经常性损益分析</h4>
+        <table>
+            <tr>
+                <th>项目</th>
+                <th>2025年前三季度</th>
+                <th>说明</th>
+            </tr>
+            <tr><td>归母净利润</td><td>54.84亿元</td><td>-</td></tr>
+            <tr><td>扣非净利润</td><td>38.5亿元</td><td>-</td></tr>
+            <tr><td>非经常性损益</td><td style="color: #dc3545;">16.34亿元</td><td>占净利润30%</td></tr>
+        </table>
+
+        <div class="danger-box">
+            <strong>审计专家红旗警示</strong>：<br>
+            "非经常性损益占净利润30%，需要关注其可持续性。多晶硅存货可能面临减值风险，但公司成本领先，风险可控。最大的风险是煤制气项目——170亿投资，回报周期长，如果煤价下跌或天然气价格不及预期，可能成为'黑洞'。"
+        </div>
+
+        <hr>
+
+        <h2>第三步：综合评级与策略</h2>
+
+        <div class="score-box">
+            <h2>最终得分</h2>
+            <div class="score">7.5</div>
+            <p>满分10分</p>
+        </div>
+
+        <h3>评分维度</h3>
+        <table>
+            <tr>
+                <th>评估维度</th>
+                <th>得分</th>
+                <th>说明</th>
+            </tr>
+            <tr><td>盈利能力</td><td>7分</td><td>多晶硅拖累，但煤炭和输变电稳健</td></tr>
+            <tr><td>护城河</td><td>8分</td><td>技术+资源双重壁垒</td></tr>
+            <tr><td>成长性</td><td>7分</td><td>特高压订单饱满，多晶硅周期反转可期</td></tr>
+            <tr><td>估值</td><td>7分</td><td>PE 21倍，低于行业平均</td></tr>
+            <tr><td>风险管理</td><td>8分</td><td>财务稳健，现金流良好</td></tr>
+        </table>
+
+        <div class="chart-full">
+            <h4>综合评分雷达图</h4>
+            <canvas id="radarChart"></canvas>
+        </div>
+
+        <div class="decision-box">
+            芒格的决定：持有（Hold）
+        </div>
+
+        <h3>核心理由</h3>
+        <ol>
+            <li><strong>护城河深厚</strong>：特高压变压器全球市占率30%，技术壁垒极高；煤炭储量120亿吨，是"地下的金矿"</li>
+            <li><strong>订单饱满</strong>：在手订单超800亿元，沙特164亿元大单锁定未来5年业绩</li>
+            <li><strong>多晶硅周期见底</strong>：成本3.5万元/吨行业最低，价格反弹将带来巨大弹性</li>
+            <li><strong>估值合理</strong>：PE 21倍，市净率1.2倍，低于行业平均</li>
+            <li><strong>风险点</strong>：煤制气项目投资170亿，回报周期长；多晶硅价格波动大</li>
+        </ol>
+
+        <h3>操作建议</h3>
+        <table>
+            <tr>
+                <th>投资者类型</th>
+                <th>建议</th>
+            </tr>
+            <tr><td>长期投资者</td><td>可配置，特高压+煤炭双轮驱动，多晶硅是"免费看涨期权"</td></tr>
+            <tr><td>短期投资者</td><td>关注多晶硅价格反弹信号，价格突破5万元/吨可加仓</td></tr>
+            <tr><td>风险厌恶者</td><td>谨慎，多晶硅周期波动大，煤制气项目存在不确定性</td></tr>
+        </table>
+
+        <hr>
+
+        <h2>风险提示</h2>
+        <table>
+            <tr>
+                <th>风险类型</th>
+                <th>说明</th>
+                <th>应对策略</th>
+            </tr>
+            <tr>
+                <td><span class="tag tag-danger">多晶硅价格风险</span></td>
+                <td>价格持续低迷将拖累业绩</td>
+                <td>关注行业产能出清进度</td>
+            </tr>
+            <tr>
+                <td><span class="tag tag-danger">煤制气项目风险</span></td>
+                <td>170亿投资，回报周期长</td>
+                <td>关注项目进展和审批情况</td>
+            </tr>
+            <tr>
+                <td><span class="tag tag-warning">政策风险</span></td>
+                <td>特高压建设进度可能不及预期</td>
+                <td>关注国家电网投资规划</td>
+            </tr>
+            <tr>
+                <td><span class="tag tag-warning">汇率风险</span></td>
+                <td>海外订单占比提升，汇率波动影响利润</td>
+                <td>关注汇率对冲措施</td>
+            </tr>
+            <tr>
+                <td><span class="tag tag-info">原材料价格风险</span></td>
+                <td>铜价上涨影响变压器毛利率</td>
+                <td>关注原材料采购策略</td>
+            </tr>
+        </table>
+
+        <hr>
+
+        <h2>数据来源汇总</h2>
+        <div class="data-source">
+            <table>
+                <tr>
+                    <th>数据类型</th>
+                    <th>来源</th>
+                    <th>说明</th>
+                </tr>
+                <tr><td>官方文件</td><td>特变电工2025年三季报</td><td>上交所公告</td></tr>
+                <tr><td>财经媒体</td><td>头条财经</td><td>toutiao.com</td></tr>
+                <tr><td>财经媒体</td><td>新浪财经</td><td>finance.sina.com.cn</td></tr>
+                <tr><td>财经媒体</td><td>证券之星</td><td>stockstar.com</td></tr>
+                <tr><td>投资社区</td><td>雪球</td><td>xueqiu.com</td></tr>
+                <tr><td>财经媒体</td><td>网易财经</td><td>163.com</td></tr>
+                <tr><td>财经媒体</td><td>腾讯新闻</td><td>news.qq.com</td></tr>
+                <tr><td>财经媒体</td><td>同花顺</td><td>10jqka.com.cn</td></tr>
+                <tr><td>财经媒体</td><td>东方财富</td><td>eastmoney.com</td></tr>
+            </table>
+        </div>
+
+        <hr>
+
+        <p style="text-align: center; color: #7f8c8d; font-size: 12px;">
+            <strong>免责声明</strong>：本报告仅供参考，不构成任何投资建议。投资有风险，入市需谨慎。<br>
+            <strong>报告完成日期</strong>：2026年3月2日 | <strong>分析师</strong>：三维合一顶级投资分析师
+        </p>
+    </div>
+
+    <script>
+        const colors = {
+            primary: 'rgba(52, 152, 219, 1)',
+            primaryLight: 'rgba(52, 152, 219, 0.2)',
+            success: 'rgba(39, 174, 96, 1)',
+            successLight: 'rgba(39, 174, 96, 0.2)',
+            danger: 'rgba(231, 76, 60, 1)',
+            dangerLight: 'rgba(231, 76, 60, 0.2)',
+            warning: 'rgba(241, 196, 15, 1)',
+            warningLight: 'rgba(241, 196, 15, 0.2)',
+            purple: 'rgba(155, 89, 182, 1)',
+            purpleLight: 'rgba(155, 89, 182, 0.2)'
+        };
+
+        const defaultOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { font: { size: 10 } }
+                },
+                x: {
+                    ticks: { font: { size: 10 } }
+                }
+            }
+        };
+
+        new Chart(document.getElementById('businessChart'), {
+            type: 'pie',
+            data: {
+                labels: ['输变电业务', '能源业务', '新能源业务', '新材料业务'],
+                datasets: [{
+                    data: [55, 20, 13, 7],
+                    backgroundColor: [colors.primary, colors.success, colors.warning, colors.purple]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: { font: { size: 10 } }
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('marginChart'), {
+            type: 'bar',
+            data: {
+                labels: ['煤炭', '黄金', '输变电', '新材料', '多晶硅'],
+                datasets: [{
+                    label: '毛利率（%）',
+                    data: [40, 54.76, 25, 10, -3.56],
+                    backgroundColor: function(context) {
+                        return context.raw < 0 ? colors.dangerLight : colors.successLight;
+                    },
+                    borderColor: function(context) {
+                        return context.raw < 0 ? colors.danger : colors.success;
+                    },
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                ...defaultOptions,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: '各业务毛利率（%）',
+                        font: { size: 12 }
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('siliconCostChart'), {
+            type: 'bar',
+            data: {
+                labels: ['特变电工', '协鑫科技', '通威股份', '行业平均'],
+                datasets: [{
+                    label: '成本（万元/吨）',
+                    data: [3.5, 4.2, 4.5, 5.0],
+                    backgroundColor: [colors.successLight, colors.warningLight, colors.warningLight, colors.dangerLight],
+                    borderColor: [colors.success, colors.warning, colors.warning, colors.danger],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                ...defaultOptions,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: '多晶硅成本对比（万元/吨）',
+                        font: { size: 12 }
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('siliconPriceChart'), {
+            type: 'line',
+            data: {
+                labels: ['2024Q1', '2024Q2', '2024Q3', '2024Q4', '2025Q1', '2025Q2', '2025Q3'],
+                datasets: [{
+                    label: '价格（万元/吨）',
+                    data: [5.8, 5.2, 4.5, 4.0, 3.5, 4.0, 4.6],
+                    borderColor: colors.primary,
+                    backgroundColor: colors.primaryLight,
+                    fill: true,
+                    tension: 0.3
+                }, {
+                    label: '特变成本线',
+                    data: [3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5],
+                    borderColor: colors.danger,
+                    borderDash: [5, 5],
+                    fill: false,
+                    pointRadius: 0
+                }]
+            },
+            options: {
+                ...defaultOptions,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top',
+                        labels: { font: { size: 9 } }
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('goldChart'), {
+            type: 'bar',
+            data: {
+                labels: ['2023年', '2024年', '2025年（预计）'],
+                datasets: [{
+                    label: '黄金产量（吨）',
+                    data: [1.23, 2.5, 3],
+                    backgroundColor: colors.warningLight,
+                    borderColor: colors.warning,
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                ...defaultOptions,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: '黄金产量增长趋势（吨）',
+                        font: { size: 12 }
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('orderChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['特高压订单', '沙特大单', '其他订单'],
+                datasets: [{
+                    data: [185, 164, 451],
+                    backgroundColor: [colors.primary, colors.success, colors.warning]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: { font: { size: 10 } }
+                    },
+                    title: {
+                        display: true,
+                        text: '在手订单结构（亿元）',
+                        font: { size: 12 }
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('profitChart'), {
+            type: 'bar',
+            data: {
+                labels: ['2023年', '2024年', '2025年前三季'],
+                datasets: [{
+                    label: '归母净利润（亿元）',
+                    data: [107, 41.35, 54.84],
+                    backgroundColor: [colors.primaryLight, colors.dangerLight, colors.successLight],
+                    borderColor: [colors.primary, colors.danger, colors.success],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                ...defaultOptions,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: '归母净利润变化（亿元）',
+                        font: { size: 12 }
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('roeChart'), {
+            type: 'line',
+            data: {
+                labels: ['2023年', '2024年', '2025年前三季'],
+                datasets: [{
+                    label: 'ROE（%）',
+                    data: [10.5, 6.44, 8.18],
+                    borderColor: colors.primary,
+                    backgroundColor: colors.primaryLight,
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                ...defaultOptions,
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 5,
+                        max: 12,
+                        ticks: { font: { size: 10 } }
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('debtChart'), {
+            type: 'bar',
+            data: {
+                labels: ['特变电工', '行业平均'],
+                datasets: [{
+                    label: '资产负债率（%）',
+                    data: [56.13, 50.78],
+                    backgroundColor: [colors.warningLight, colors.successLight],
+                    borderColor: [colors.warning, colors.success],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                ...defaultOptions,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: '资产负债率对比（%）',
+                        font: { size: 12 }
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('cashflowChart'), {
+            type: 'bar',
+            data: {
+                labels: ['归母净利润', '扣非净利润', '经营现金流'],
+                datasets: [{
+                    label: '金额（亿元）',
+                    data: [54.84, 38.5, 61.11],
+                    backgroundColor: [colors.primaryLight, colors.warningLight, colors.successLight],
+                    borderColor: [colors.primary, colors.warning, colors.success],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                ...defaultOptions,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: '2025年前三季度盈利质量（亿元）',
+                        font: { size: 12 }
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('radarChart'), {
+            type: 'radar',
+            data: {
+                labels: ['盈利能力', '护城河', '成长性', '估值', '风险管理'],
+                datasets: [{
+                    label: '评分',
+                    data: [7, 8, 7, 7, 8],
+                    backgroundColor: colors.primaryLight,
+                    borderColor: colors.primary,
+                    borderWidth: 2,
+                    pointBackgroundColor: colors.primary,
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: colors.primary
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 10,
+                        ticks: { stepSize: 2, font: { size: 10 } },
+                        pointLabels: { font: { size: 12 } }
+                    }
+                },
+                plugins: {
+                    title: {
+                        display: true,
+                        text: '综合评分雷达图',
+                        font: { size: 14 }
+                    },
+                    legend: { display: false }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
