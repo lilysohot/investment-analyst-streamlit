@@ -26,7 +26,7 @@ class ConfigManager:
         return {
             "llm": {
                 "provider": "dashscope",  # claude/openai/local
-                "api_key": "sk-04a5b7277fc9491bb4a1c2a036b48f2d",
+                "api_key": "",
                 "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1"
             },
             "analysis": {
